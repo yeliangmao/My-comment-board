@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package comment;
+option go_package="./comment";
+
+message Request {
+  string ping = 1;
+}
+
+message Response {
+  string pong = 1;
+}
+message CommentData{
+  string created_at =1;
+  string user_name =2;
+  string data =3;
+  int64 depth =4;
+  int64 id =5;
+  repeated CommentData comments =6;
+  bool is_deleter=7;
+}
+message CommentDownloadRequest {
+  int64 id = 1;
+}
+
+message CommentDownloadResponse {
+  repeated CommentData comments=1;
+}
+
+message CommentPostRequest {
+  int64 id = 1;
+  string data =2;
+  int64 parent_id =3;
+}
+
+message CommentPostResponse {
+}
+
+message CommentGetRequest {
+  int64 id =1;
+}
+
+message CommentGetResponse {
+  repeated CommentData comments=1;
+}
+
+service Comment {
+  rpc Ping(Request) returns(Response);
+  rpc CommentDownload(CommentDownloadRequest) returns(CommentDownloadResponse);
+  rpc CommentPost(CommentPostRequest) returns(CommentPostResponse);
+  rpc CommentGet(CommentGetRequest) returns(CommentGetResponse);
+}

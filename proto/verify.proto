@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package verify;
+option go_package="./verify";
+
+message Request {
+  string ping = 1;
+}
+
+message Response {
+  string pong = 1;
+}
+
+message UserLoginRequest {
+  string password = 1;
+  string account =2;
+}
+
+message UserLoginResponse {
+  string name = 1;
+  int64 id =2;
+}
+
+
+message UserEnrollRequest {
+  string password = 1;
+  string account =2;
+}
+
+message UserEnrollResponse {
+}
+
+
+service Verify {
+  rpc Ping(Request) returns(Response);
+  rpc UserLogin(UserLoginRequest) returns(UserLoginResponse);
+  rpc UserEnroll(UserEnrollRequest) returns(UserEnrollResponse);
+}

@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # 微服务模块1
+  service1:
+    image:  verify_serve:v0.1.1  # 替换为您的镜像名称和标签
+    container_name: verify_serve    # 容器名称（可选）
+    environment:
+      - CONSUL_SERVER_ADDR=value1
+      - MYSQL_USERNAME=value2
+      - MYSQL_PASSWORD=v3
+      - MYSQL_ADDR=v4
+      - MYSQL_DATABASE=v5
+      - REDIS_ADDR=v6
+      - REDIS_PASSWORD=v7
+      # 添加更多环境变量...
+    networks:
+      - existing-network        # 加入现有网络
+    restart: unless-stopped     # 重启策略
+
+  # 微服务模块2
+  service2:
+    image:  comment_serve:v0.1.1
+    container_name: comment_serve
+    environment:
+      - CONSUL_SERVER_ADDR=value1
+      - MYSQL_USERNAME=value2
+      - MYSQL_PASSWORD=v3
+      - MYSQL_ADDR=v4
+      - MYSQL_DATABASE=v5
+      - REDIS_ADDR=v6
+      - REDIS_PASSWORD=v7
+    networks:
+      - existing-network
+    restart: unless-stopped
+
+
+  service3:
+    image: my_comment:v0.1.1
+    container_name: my_comment
+    environment:
+      - CONSUL_SERVER_ADDR=value3
+    networks:
+      - existing-network
+    restart: unless-stopped
+    ports:
+      - "3001:8080"
+  # 添加更多微服务模块...
+
+# 网络配置
+networks:
+  existing-network:
+    external: true              # 使用已存在的网络
+    name: 1panel-network # 替换为实际的现有网络名称
