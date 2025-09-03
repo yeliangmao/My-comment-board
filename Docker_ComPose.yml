@@ -6,13 +6,13 @@ services:
     image:  verify_serve:v0.1.1  # 替换为您的镜像名称和标签
     container_name: verify_serve    # 容器名称（可选）
     environment:
-      - CONSUL_SERVER_ADDR=value1
-      - MYSQL_USERNAME=value2
-      - MYSQL_PASSWORD=v3
-      - MYSQL_ADDR=v4
-      - MYSQL_DATABASE=v5
-      - REDIS_ADDR=v6
-      - REDIS_PASSWORD=v7
+      - CONSUL_SERVER_ADDR=${CONSUL_SERVER_ADDR}
+      - MYSQL_USERNAME=${MYSQL_USERNAME}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_ADDR=${MYSQL_ADDR}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - REDIS_ADDR=${REDIS_ADDR}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
       # 添加更多环境变量...
     networks:
       - existing-network        # 加入现有网络
@@ -23,13 +23,13 @@ services:
     image:  comment_serve:v0.1.1
     container_name: comment_serve
     environment:
-      - CONSUL_SERVER_ADDR=value1
-      - MYSQL_USERNAME=value2
-      - MYSQL_PASSWORD=v3
-      - MYSQL_ADDR=v4
-      - MYSQL_DATABASE=v5
-      - REDIS_ADDR=v6
-      - REDIS_PASSWORD=v7
+      - CONSUL_SERVER_ADDR=${CONSUL_SERVER_ADDR}
+      - MYSQL_USERNAME=${MYSQL_USERNAME}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD}
+      - MYSQL_ADDR=${MYSQL_ADDR}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+      - REDIS_ADDR=${REDIS_ADDR}
+      - REDIS_PASSWORD=${REDIS_PASSWORD}
     networks:
       - existing-network
     restart: unless-stopped
@@ -39,7 +39,7 @@ services:
     image: my_comment:v0.1.1
     container_name: my_comment
     environment:
-      - CONSUL_SERVER_ADDR=value3
+      - CONSUL_SERVER_ADDR=${CONSUL_SERVER_ADDR}
     networks:
       - existing-network
     restart: unless-stopped
