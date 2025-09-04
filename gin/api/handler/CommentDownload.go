@@ -31,7 +31,6 @@ func CommentDownload(context *gin.Context) {
 		context.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
 		return
 	}
-
 	var buffer bytes.Buffer
 	err = pkg.ExportToXLSX(get.Comments, &buffer)
 	if err != nil {
